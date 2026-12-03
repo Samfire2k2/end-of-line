@@ -15,9 +15,7 @@ const { id, title, scene } = Astro.props;
   data-scene={scene}
   aria-labelledby={`${id}-title`}
 >
-  <header class="chapter__heading">
-    <h2 id={`${id}-title`}>{title}</h2>
-  </header>
+  <h2 class="visually-hidden" id={`${id}-title`}>{title}</h2>
   <div class="chapter__painting" aria-hidden="true"></div>
   <div class="chapter__copy">
     <slot />
