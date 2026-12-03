@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import SceneArtwork from "../components/SceneArtwork.astro";
+import Story from "../content/ce-qui-demeure.mdx";
+import "../styles/global.css";
+---
+
+<BaseLayout
+  title="Ce qui demeure"
+  description="Une nuit au musée, là où les tableaux gardent ce que l'on ne peut pas réparer. Une expérience littéraire interactive."
+>
+  <div class="ambient-lights" aria-hidden="true">
+    <span class="ambient-light ambient-light--one"></span>
+    <span class="ambient-light ambient-light--two"></span>
+    <span class="ambient-light ambient-light--three"></span>
+  </div>
+  <canvas class="particle-field" aria-hidden="true"></canvas>
+
+  <main id="main-content" tabindex="-1">
+    <div class="progress-track">
+      <progress id="reading-progress" max="100" value="0" aria-label="Progression dans le récit">0%</progress>
+    </div>
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="cover__grain" aria-hidden="true"></div>
+      <div class="cover__content">
+        <h1 id="cover-title">Ce qui<br /><em>demeure</em></h1>
+      </div>
+      <div class="cover-art" aria-hidden="true">
+        <div class="cover-art__frame">
+          <svg viewBox="0 0 450 530" role="presentation">
+            <defs>
+              <linearGradient id="painting-sky" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0" stop-color="#293c46" />
+                <stop offset="0.56" stop-color="#697d73" />
+                <stop offset="1" stop-color="#c59a6b" />
+              </linearGradient>
+              <linearGradient id="painting-water" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#465f60" />
+                <stop offset="0.5" stop-color="#b39a75" />
+                <stop offset="1" stop-color="#384e55" />
+              </linearGradient>
+              <filter id="brush-texture" x="-8%" y="-8%" width="116%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="12" result="grain" />
+                <feDisplacementMap in="SourceGraphic" in2="grain" scale="4" />
+              </filter>
+            </defs>
+            <rect class="painting-canvas" x="16" y="16" width="418" height="498" rx="2" />
+            <g filter="url(#brush-texture)">
+              <path class="painting-sky" d="M27 27h396v250c-58-25-103 10-159-1-63-13-119-20-237 12Z" />
+              <path class="painting-hill painting-hill--back" d="M27 228c68-50 120-25 173 1 71 35 144-47 223-9v106H27Z" />
+              <path class="painting-hill painting-hill--front" d="M27 275c87-29 129 25 197 8 68-17 127-51 199-24v229H27Z" />
+              <circle class="painting-moon" cx="325" cy="106" r="36" />
+              <path class="painting-river" d="M194 264c-31 45 14 74-11 110-22 31-73 51-71 140h202c-20-63-96-89-91-132 5-38 47-66 26-119Z" />
+              <path class="painting-river-light" d="M189 296c-13 30 18 42 3 71-15 29-52 45-56 103" />
+              <path class="painting-stem" d="M257 402c-6-61 8-113 0-178m0 86c-43-4-56-32-53-48 33 4 49 24 53 48m0-14c39-11 49-34 45-49-32 6-43 25-45 49" />
+              <g class="painting-flower" transform="translate(257 215)">
+                <ellipse cy="-19" ry="25" rx="10" />
+                <ellipse cy="-19" ry="25" rx="10" transform="rotate(60)" />
+                <ellipse cy="-19" ry="25" rx="10" transform="rotate(120)" />
+                <circle r="9" />
+              </g>
+            </g>
+            <rect class="painting-edge" x="27" y="27" width="396" height="476" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="reading" id="reading" aria-label="Le récit">
+      <div class="reading-layout">
+        <article class="story" aria-label="Ce qui demeure">
+          <Story />
+        </article>
+
+        <aside class="stage-column">
+          <SceneArtwork />
+        </aside>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <a href="#main-content" aria-label="Revenir au début">↑</a>
+    </footer>
+  </main>
+
+  <script>
+    import "../scripts/experience";
+  </script>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  scene: string;
+}
+
+const { id, title, scene } = Astro.props;
+---
+
+<section
+  class="chapter"
+  id={id}
+  data-chapter
+  data-scene={scene}
+  aria-labelledby={`${id}-title`}
+>
+  <header class="chapter__heading">
+    <h2 id={`${id}-title`}>{title}</h2>
+  </header>
+  <div class="chapter__painting" aria-hidden="true"></div>
+  <div class="chapter__copy">
+    <slot />
+  </div>
+</section>

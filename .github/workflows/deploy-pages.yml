@@ -24,13 +24,44 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Ce-Qui-Demeure/package-lock.json
+
+      - name: Install dependencies
+        working-directory: Ce-Qui-Demeure
+        run: npm ci
+
+      - name: Check and build
+        working-directory: Ce-Qui-Demeure
+        run: |
+          npm run check
+          npm run build
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
+      - name: Assemble Pages site
+        run: |
+          mkdir -p _site
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              .github/*|Ce-Qui-Demeure/*) continue ;;
+            esac
+            mkdir -p "_site/$(dirname "$file")"
+            cp "$file" "_site/$file"
+          done < <(git ls-files -z)
+          mkdir -p _site/Ce-Qui-Demeure
+          cp -R Ce-Qui-Demeure/dist/. _site/Ce-Qui-Demeure/
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
+          include-hidden-files: true
 
       - name: Deploy
         id: deployment

@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Salle introuvable — Ce qui demeure"
+  description="Cette salle n'existe pas dans les archives du musée."
+>
+  <main class="not-found" id="main-content" tabindex="-1">
+    <h1>Cette salle<br /><em>n'existe pas.</em></h1>
+    <p>Il arrive que les couloirs changent pendant la nuit.</p>
+    <a class="enter-link" href={import.meta.env.BASE_URL}>
+      <span>Revenir à l'entrée</span>
+      <span class="enter-link__arrow" aria-hidden="true">↗</span>
+    </a>
+  </main>
+</BaseLayout>
